@@ -38,8 +38,10 @@ Somewhere ahead, a treasure glows. Inside it: the key out. Between you and freed
 
 ## Credits
 
-- **Art Assets**: _\[[DUNGEON PLATFORMER TILE SET PIXEL ART](https://incolgames.itch.io/dungeon-platformer-tile-set-pixel-art)]_ by _\[[David G](https://twitter.com/incolgames)]_ — this pack **saved me a lot of time**.
-  Please **check out their work** on itch.io: _\[[https://incolgames.itch.io/dungeon-platformer-tile-set-pixel-art](https://incolgames.itch.io/dungeon-platformer-tile-set-pixel-art)]_
+As For Art, I used these packs **saved me a lot of time**, Please **check out their work** on itch.io and be sure to follow em up.
+
+- _Minimal Dungeon_ by **Trevor Pupkin** : [https://trevor-pupkin.itch.io/minimal-dungeon](https://trevor-pupkin.itch.io/minimal-dungeon)
+- _Dungeon Platformer Tile Set (Pixel Art)_ by **Incol Games** : [https://incolgames.itch.io/dungeon-platformer-tile-set-pixel-art](https://incolgames.itch.io/dungeon-platformer-tile-set-pixel-art)
 
 **Engine**: Godot
 

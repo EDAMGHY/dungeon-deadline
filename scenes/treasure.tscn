@@ -1,0 +1,86 @@
+[gd_scene load_steps=12 format=3 uid="uid://djrrc440ldgvd"]
+
+[ext_resource type="Script" uid="uid://bav5dixfo3tka" path="res://scripts/treasure.gd" id="1_0g4qu"]
+[ext_resource type="Texture2D" uid="uid://cbvu2kumiuc8l" path="res://assets/sprites/treasure.png" id="1_86quu"]
+[ext_resource type="Texture2D" uid="uid://1pkmircxfx7h" path="res://assets/sprites/key1.png" id="2_it12x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86quu"]
+atlas = ExtResource("1_86quu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it12x"]
+atlas = ExtResource("1_86quu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g4qu"]
+atlas = ExtResource("1_86quu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wqbho"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86quu")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it12x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g4qu")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wsoap"]
+size = Vector2(14, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqbho"]
+atlas = ExtResource("2_it12x")
+region = Rect2(0, 0, 15, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wsoap"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqbho")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0g4qu"]
+size = Vector2(3, 3.5)
+
+[node name="Treasure" type="StaticBody2D"]
+script = ExtResource("1_0g4qu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_wqbho")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_wsoap")
+
+[node name="KeySprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_wsoap")
+
+[node name="Proximity" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Proximity"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_0g4qu")
+
+[connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]

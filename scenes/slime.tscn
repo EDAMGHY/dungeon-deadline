@@ -1,0 +1,94 @@
+[gd_scene load_steps=11 format=3 uid="uid://c8r311h81ki1g"]
+
+[ext_resource type="Script" uid="uid://bm5wye54dkqx7" path="res://scripts/ghast.gd" id="1_n6pvg"]
+[ext_resource type="Texture2D" uid="uid://d2ggdkr6ojcu5" path="res://assets/sprites/slime x4.png" id="2_2npkn"]
+[ext_resource type="PackedScene" uid="uid://bcmw6mw3c8gpq" path="res://scenes/killzone.tscn" id="3_2npkn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
+atlas = ExtResource("2_2npkn")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6pvg"]
+atlas = ExtResource("2_2npkn")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
+atlas = ExtResource("2_2npkn")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
+atlas = ExtResource("2_2npkn")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gstla"]
+atlas = ExtResource("2_2npkn")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_np3gn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd6lc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6pvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjw23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2npkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gstla")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8c370"]
+size = Vector2(36, 20)
+
+[node name="Slime" type="Node2D"]
+script = ExtResource("1_n6pvg")
+metadata/_edit_vertical_guides_ = [-32.0]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_np3gn")
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.512201
+
+[node name="Killzone" parent="." instance=ExtResource("3_2npkn")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_8c370")
+
+[node name="leftCast" type="RayCast2D" parent="."]
+position = Vector2(0, 19)
+scale = Vector2(1.66667, 1.66667)
+target_position = Vector2(-19.2, 0)
+
+[node name="rightCast" type="RayCast2D" parent="."]
+position = Vector2(0, 19)
+scale = Vector2(1.66667, 1.66667)
+target_position = Vector2(19.2, 0)
+
+[node name="leftBottomCast" type="RayCast2D" parent="."]
+position = Vector2(0, 19)
+scale = Vector2(1.66667, 1.66667)
+target_position = Vector2(-15.6, 7.79998)
+
+[node name="rightBottomCast" type="RayCast2D" parent="."]
+position = Vector2(0, 19)
+scale = Vector2(1.66667, 1.66667)
+target_position = Vector2(15.6, 7.79998)
